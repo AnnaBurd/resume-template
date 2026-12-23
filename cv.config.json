@@ -1,0 +1,14 @@
+{
+  "en": {
+    "entry": "cv-en.tex",
+    "file": "Anna Burdanova - Full-stack Engineer CV.pdf",
+    "url": "Anna-Burdanova-CV-EN.pdf",
+    "aliases": ["Resume_Frontend_Developer_-_Anna_Burdanova.pdf"]
+  },
+  "ru": {
+    "entry": "cv-ru.tex",
+    "file": "Анна Бурданова - резюме Fullstack-разработчик.pdf",
+    "url": "Anna-Burdanova-CV-RU.pdf",
+    "aliases": ["Резюме_Фронтенд-разработчик_-_Анна_Бурданова.pdf"]
+  }
+}

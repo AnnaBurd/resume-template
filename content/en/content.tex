@@ -1,0 +1,73 @@
+% !TEX root = ../../cv-en.tex
+% English CV content. Keep it to one page.
+% Tie numbers to a neighbouring word with ~ so a number never starts a line on its own.
+
+\newcommand{\firstname}{Anna}
+\newcommand{\lastname}{Burdanova}
+\newcommand{\jobtitle}{Full-stack Engineer}
+
+\newcommand{\about}{Full-stack engineer (TypeScript, React, Node.js) with 3.5+~years of professional experience. Since mid-2025, main developer of a Shopify app used by 4,000+~stores. Built its AI assistant for merchants. Started out as a~geological engineer.}
+
+% Tailored builds replace this file: npm run build -- --skills <name>
+\providecommand{\skillsfile}{content/en/skills/default.tex}
+
+\newcommand{\skillssection}{%
+    \begin{resumesection}{Skills}
+        \input{\skillsfile}
+    \end{resumesection}
+}
+
+\newcommand{\experiencesection}{%
+    \begin{resumesection}{Experience}
+        \entry{\href{https://cpbplatform.com/}{Buildateam: Custom Product Builder}}{Remote}{Full-stack Engineer · e-commerce product configurator}{Dec 2024 -- Present}
+        \begin{bullets}
+            \item Built a merchant AI assistant that drafts products from a brief or a CSV and edits options and prices. Wrote its evaluation suite: it now passes~98\% of scenarios, graded by deterministic checks and an LLM judge.
+            \item No team release since mid-2025 has needed a fix within~3~days, down from~10\% before. Wrote most of the team's 4,900~automated tests (Jest, Playwright).
+            \item Made the canvas product builder stable on iPhone: fit rendering into a per-device memory budget, drew only the view the shopper sees, and showed a snapshot during scrolling and zooming.
+            \item Led the Stripe billing for the app's integrations (WooCommerce, Magento, standalone sites): stores get a license as soon as they pay. Closed a revenue leak in Shopify usage billing and stopped double-charging.
+        \end{bullets}
+
+        \entry{Freelance}{Remote}{Full-stack Developer · part-time}{Apr 2023 -- Oct 2026}
+        \begin{bullets}
+            \item \stylestrong{Rieltel:} real-estate agency platform gathering new builds from property developers. Next.js, PostgreSQL.
+            \item \stylestrong{\href{https://viet-land.vn/}{VietLand:}} land-listing website. Astro, Netlify.
+        \end{bullets}
+
+        \compactentry{OpenGenus}{Software Developer Intern, remote}{2022}
+
+        \compactentry{Vietsovpetro}{Geological Engineer, Vung Tau}{2017 -- 2022}
+        \begin{bullets}
+            \item Reported 100+~bugs in geology software and worked on requirements with vendors. First code: VBA macros.
+        \end{bullets}
+
+        \compactentry{Centrmarksheideria, BOES Construction}{Surveying Engineer, Tula and Moscow}{2015 -- 2017}
+    \end{resumesection}
+}
+
+\newcommand{\projectssection}{%
+    \begin{resumesection}{Side projects}
+        \compactentry{GeoDecode: AI well-log correlation}{Python, for former Vietsovpetro colleagues}{2026}
+        \begin{bullets}
+            \item PyQt5 desktop app with LightGBM, dynamic time warping and a PyTorch model. Made the pipeline 5.5x~faster.
+        \end{bullets}
+        \compactentry{VIELLA: CRM for beauty salons}{Next.js front end, startup team}{Apr -- Dec 2024}
+        \compactentry{\href{https://geotranslate.app/}{AI translator for geology documents}}{React, Express, MongoDB, LLMs}{2023 -- 2024}
+    \end{resumesection}
+}
+
+\newcommand{\educationsection}{%
+    \begin{resumesection}{Education}
+        \shortentry{B.S. in Computer Science \stylecomment{GPA 3.9/4.0}}{University of the People}{2021 -- 2023}
+        \shortentry{Specialist (5-year) in Geology \stylecomment{GPA 5.0/5.0}}{Gubkin University of Oil and Gas}{2010 -- 2015}
+    \end{resumesection}
+}
+
+\newcommand{\languagessection}{%
+    \begin{resumesection}{Languages}
+        \begin{bullets}
+            \item Russian (native)
+            \item English (C2, EF SET)
+            \item Vietnamese (B2)
+        \end{bullets}
+    \end{resumesection}
+}

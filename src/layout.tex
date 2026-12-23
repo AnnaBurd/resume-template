@@ -1,0 +1,105 @@
+% Layout macros shared by every language version.
+% Content files (content/<lang>/content.tex) only call the commands below.
+
+%%% VERTICAL RHYTHM %%%
+% Tight inside an entry, clear gaps between entries and sections: the page should skim in blocks.
+% If a language stops fitting on one page, shorten its text before tightening these.
+\newcommand{\cvleading}{13.5pt}
+\newcommand{\cvitemgap}{0.3em}
+\providecommand{\cventrygap}{0.9em} % cv-ru.tex sets a tighter gap: the photo leaves less room
+\newcommand{\cvsectiongap}{1.1em}
+
+%%% TEXT STYLES %%%
+\newcommand{\stylestrong}[1]{\textbf{\textcolor{color-text}{#1}}}
+\newcommand{\stylelight}[1]{\textcolor{color-text-light}{#1}}
+\newcommand{\stylecomment}[1]{{\fontsize{9pt}{9pt}\selectfont\stylelight{#1}}}
+
+%%% HEADER %%%
+% round photo in the top-right corner
+\newcommand{\profilepicture}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \clip ([shift={(-3.45cm,-3cm)}]current page.north east) circle (1.45cm);
+        \node[inner sep=0, anchor=center] at ([shift={(-3.45cm,-3.6cm)}]current page.north east) {\includegraphics[width=4cm]{#1}};
+    \end{tikzpicture}%
+}
+
+\newcommand{\name}[2]{%
+    {\color{color-text}\headerFontFamily\fontsize{24pt}{28pt}\selectfont
+    {\addfontfeature{LetterSpace=-3.0}#1\hspace{0.2em}#2}}\par
+}
+
+\newcommand{\position}[1]{%
+    \vspace*{0.15em}
+    {\fontsize{12pt}{14pt}\selectfont\color{color-accent}#1}\par
+    \vspace*{0.5em}
+}
+
+\newcommand{\aboutme}[1]{%
+    \vspace*{0.9em}
+    {\fontsize{10.5pt}{14pt}\selectfont\raggedright #1\par}
+    \vspace*{0.4em}
+}
+
+%%% SECTIONS %%%
+% section title with a ruler to the right
+\newenvironment{resumesection}[1]{%
+    \par\needspace{8\baselineskip}\vspace*{\cvsectiongap}
+    {\color{color-accent}\subheaderFontFamily\fontsize{11pt}{11pt}\selectfont #1}%
+    \hspace{0.5em}{\color{color-ruler}\leaders\hrule height 0.6pt\hfill\kern 0pt}\par
+    \vspace*{0.25em}
+}{\par}
+
+% entry heading: title and place on the first row, role and dates on the second.
+% Starts a new page when fewer than ~6 lines are left, so a heading never sits alone at the bottom.
+\newcommand{\entry}[4]{%
+    \par\needspace{6\baselineskip}\vspace*{\cventrygap}
+    {\fontsize{11pt}{13pt}\selectfont
+    \begin{tabularx}{\textwidth}{@{}Xr@{}}
+        \stylestrong{#1} & \textit{#2} \\
+        \stylelight{#3} & {\fontsize{9.5pt}{11pt}\selectfont\textit{\stylelight{#4}}} \\
+    \end{tabularx}}\par
+}
+
+% one-line entry for short items: title, light subtitle, dates on the right
+\newcommand{\compactentry}[3]{%
+    \par\needspace{3\baselineskip}\vspace*{\cventrygap}
+    {\fontsize{11pt}{13pt}\selectfont
+    \begin{tabularx}{\textwidth}{@{}Xr@{}}
+        \stylestrong{#1}\hspace{0.5em}\stylelight{#2} & {\fontsize{9.5pt}{11pt}\selectfont\textit{\stylelight{#3}}} \\
+    \end{tabularx}}\par
+}
+
+% entry for the narrow columns at the bottom (education)
+\newcommand{\shortentry}[3]{%
+    \par\vspace*{0.15em}
+    {\fontsize{10pt}{12.5pt}\selectfont
+    \stylestrong{#1}\par
+    \stylelight{#2}\hfill{\fontsize{9.5pt}{11pt}\selectfont\textit{\stylelight{#3}}}\par}
+}
+
+% bullet list for achievements
+\newenvironment{bullets}{%
+    \vspace*{-0.2em}
+    \begin{itemize}[label={\color{color-text-light}\textbullet}, leftmargin=1em, labelsep=0.4em, itemsep=\cvitemgap, parsep=0pt, topsep=0.15em]
+    \fontsize{10pt}{\cvleading}\selectfont\raggedright
+}{%
+    \end{itemize}
+}
+
+% grouped skills: one row per group, label on the left
+\newenvironment{skillgroups}{%
+    \vspace*{0.1em}
+    \fontsize{10pt}{13pt}\selectfont
+    \tabularx{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}X@{}}
+}{%
+    \endtabularx\par
+}
+\newcommand{\skillgroup}[2]{\stylestrong{#1} & #2 \\[0.1em]}
+
+% two columns side by side (education and languages)
+\newcommand{\twocolumnlayout}[2]{%
+    \par\noindent
+    \begin{minipage}[t]{0.5\textwidth}#1\end{minipage}%
+    \hspace{1cm}%
+    \begin{minipage}[t]{\dimexpr0.5\textwidth-1cm\relax}#2\end{minipage}\par
+}

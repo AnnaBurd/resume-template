@@ -1,0 +1,73 @@
+% !TEX root = ../../cv-ru.tex
+% Русская версия CV. Укладываемся в одну страницу.
+% Числа привязываем к соседнему слову неразрывным пробелом (~), чтобы число не оказалось одно в начале строки.
+
+\newcommand{\firstname}{Анна}
+\newcommand{\lastname}{Бурданова}
+\newcommand{\jobtitle}{Fullstack-разработчик}
+
+\newcommand{\about}{Fullstack-разработчик (TypeScript, React, Node.js), 3,5+~года коммерческого опыта. С середины 2025~года веду основную разработку Shopify-приложения, которым пользуются 4000+~магазинов. Сделала в нём ИИ-ассистента для продавцов. В прошлом инженер-геолог.}
+
+% Для адаптированной версии файл подменяется: npm run build -- --skills <name>
+\providecommand{\skillsfile}{content/ru/skills/default.tex}
+
+\newcommand{\skillssection}{%
+    \begin{resumesection}{Навыки}
+        \input{\skillsfile}
+    \end{resumesection}
+}
+
+\newcommand{\experiencesection}{%
+    \begin{resumesection}{Опыт работы}
+        \entry{\href{https://cpbplatform.com/}{Buildateam: Custom Product Builder}}{Удалённо}{Full-stack Engineer · конструктор товаров для e-commerce}{дек. 2024 -- н.~в.}
+        \begin{bullets}
+            \item Разработала ИИ-ассистента для продавцов, который создаёт карточку товара по~описанию или CSV и~меняет опции и~цены. Написала для него систему оценки (evals): ассистент проходит~98\% сценариев, их проверяют детерминированные тесты и~LLM-судья.
+            \item С середины 2025~года ни один релиз команды не пришлось чинить в~первые~3~дня, а раньше таких было~10\%. Написала большую часть автотестов команды (4900~тестов, Jest, Playwright).
+            \item Избавила canvas-конструктор от падений на~iPhone: отрисовка укладывается в~бюджет памяти устройства, рисуется только видимый покупателю ракурс, а~при прокрутке и~зуме слои заменяет снимок.
+            \item Отвечала за биллинг приложения на~Stripe для интеграций (WooCommerce, Magento, сайты вне Shopify): магазин оформляет подписку и~сразу получает лицензию. Закрыла утечку выручки в~usage-биллинге Shopify и~убрала двойные списания.
+        \end{bullets}
+
+        \entry{Фриланс}{Удалённо}{Fullstack-разработчик · частичная занятость}{апр. 2023 -- окт. 2026}
+        \begin{bullets}
+            \item \stylestrong{Rieltel:} платформа агентства недвижимости с~новостройками застройщиков. Next.js, PostgreSQL.
+            \item \stylestrong{\href{https://viet-land.vn/}{VietLand:}} сайт продажи земельных участков. Astro, Netlify.
+        \end{bullets}
+
+        \compactentry{OpenGenus}{Стажёр-разработчик, удалённо}{2022}
+
+        \compactentry{СП «Вьетсовпетро»}{Инженер-геолог, Вунгтау}{2017 -- 2022}
+        \begin{bullets}
+            \item Нашла 100+~ошибок в~геологическом ПО, готовила требования с~поставщиками. Первый код: макросы VBA.
+        \end{bullets}
+
+        \compactentry{«Центрмаркшейдерия», «БОЭС Констракшн»}{Инженер-маркшейдер, геодезист}{2015 -- 2017}
+    \end{resumesection}
+}
+
+\newcommand{\projectssection}{%
+    \begin{resumesection}{Пет-проекты}
+        \compactentry{GeoDecode: ИИ-корреляция каротажа}{Python, для бывших коллег из «Вьетсовпетро»}{2026}
+        \begin{bullets}
+            \item Десктопное приложение на PyQt5 с~LightGBM, DTW и~моделью на~PyTorch. Ускорила расчёт в~5,5 раза.
+        \end{bullets}
+        \compactentry{VIELLA: CRM для салонов красоты}{фронтенд на Next.js, команда стартапа}{апр. -- дек. 2024}
+        \compactentry{\href{https://geotranslate.app/}{ИИ-переводчик геологической документации}}{React, Express, MongoDB, LLM}{2023 -- 2024}
+    \end{resumesection}
+}
+
+\newcommand{\educationsection}{%
+    \begin{resumesection}{Образование}
+        \shortentry{Бакалавр, Computer Science \stylecomment{GPA 3.9/4.0}}{University of the People}{2021 -- 2023}
+        \shortentry{Горный инженер (специалитет) \stylecomment{ср. балл 5,0 из 5}}{РГУ нефти и газа им. Губкина}{2010 -- 2015}
+    \end{resumesection}
+}
+
+\newcommand{\languagessection}{%
+    \begin{resumesection}{Языки}
+        \begin{bullets}
+            \item Русский (родной)
+            \item Английский (C2, EF SET)
+            \item Вьетнамский (B2)
+        \end{bullets}
+    \end{resumesection}
+}

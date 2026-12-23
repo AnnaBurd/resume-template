@@ -1,0 +1,31 @@
+% Document body shared by every language version.
+% Entry files (cv-en.tex, cv-ru.tex) set \cvlang and \cvcontent, then \input this file.
+% Optional: set \skillsfile before \input to swap in a tailored skills list.
+
+\input{src/preamble.tex}
+\input{src/layout.tex}
+\input{src/contacts.tex}
+\input{\cvcontent}
+
+\begin{document}
+
+    % Photo on the RU version only: EN goes to US/UK/EU employers, where photos are discouraged
+    \ifx\cvlang\cvlangru
+        \profilepicture{images/profile-photo.jpg}
+    \fi
+
+    \name{\firstname}{\lastname}
+    \position{\jobtitle}
+    \contacts
+
+    \aboutme{\about}
+
+    \skillssection
+
+    \experiencesection
+
+    \projectssection
+
+    \twocolumnlayout{\educationsection}{\languagessection}
+
+\end{document}

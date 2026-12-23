@@ -1,42 +1,31 @@
+% Contacts shared by every language version
 \newcommand{\email}{burdanovaas@gmail.com}
-\newcommand{\phone}{+7 914 001 18 64}
+% Russian number on the RU version, Vietnamese number on the EN version
+\ifx\cvlang\cvlangru
+    \newcommand{\phone}{+7 914 001 18 64}
+    \newcommand{\phonelink}{+79140011864}
+\else
+    \newcommand{\phone}{+84 901 606 982}
+    \newcommand{\phonelink}{+84901606982}
+\fi
 \newcommand{\website}{annaburd.me}
-\newcommand{\git}{AnnaBurd}
-\newcommand{\linkedin}{AnnaBurd}
+\newcommand{\github}{AnnaBurd}
+\newcommand{\linkedin}{annaburd}
+\newcommand{\telegram}{AnnaBurdanova}
 
-\newcommand{\threecolumntable}[6]{%
-  \begin{tabular}{@{}l@{\hskip 2em}l@{\hskip 2em}l@{}}
-    #1 & #2 & #3 \\[0.3em]
-    #4 & #5 & #6 \\
-  \end{tabular}
+\newcommand{\contactitem}[3]{%
+    \href{#1}{{\color{color-accent}\faIcon{#2}}\hspace{0.3em}{\color{color-text}#3}}%
 }
 
-% list of contacts in a 3-column table
-\newcommand{\contacts}{
-\fontsize{9pt}{9pt}\selectfont
-\threecolumntable
-    {\href{mailto:\email}{\color{color-accent}\faIcon{at}\hspace{0.25em}\fontsize{9pt}{9pt}\selectfont\color{color-text}\email}} 
-    {\href{https://\website}{\color{color-accent}\faIcon{link}\hspace{0.25em}\fontsize{9pt}{9pt}\selectfont\color{color-text}\website}}
-    {\href{https://github.com/\git}{\color{color-accent}\faIcon{github}\hspace{0.25em}\fontsize{9pt}{9pt}\selectfont\color{color-text}\git}}
-    {\href{tel:\phone}{\color{color-accent}\faIcon{phone-square-alt}\hspace{0.25em}\fontsize{9pt}{9pt}\selectfont\color{color-text}\phone}}
-    {\href{https://www.linkedin.com/in/\linkedin/}{\color{color-accent}\faIcon{linkedin}\hspace{0.25em}\fontsize{9pt}{9pt}\selectfont\color{color-text}\linkedin}}
-    
+% two rows of three contacts. Profile links are written out in full so ATS parsers (which drop the icons) can tell them apart
+\newcommand{\contacts}{%
+    {\fontsize{9pt}{11pt}\selectfont
+    \begin{tabular}{@{}l@{\hskip 1.6em}l@{\hskip 1.6em}l@{}}
+        \contactitem{mailto:\email}{at}{\email} &
+        \contactitem{https://\website}{link}{\website} &
+        \contactitem{https://github.com/\github}{github}{github.com/\github} \\[0.35em]
+        \contactitem{tel:\phonelink}{phone}{\phone} &
+        \contactitem{https://t.me/\telegram}{telegram-plane}{t.me/\telegram} &
+        \contactitem{https://www.linkedin.com/in/\linkedin/}{linkedin}{linkedin.com/in/\linkedin} \\
+    \end{tabular}}%
 }
-
-\newcommand{\horizontalseparator}{
-    \hspace{0.5em}{\color{color-ruler}\rule[-0.07em]{0.08em}{0.8em}}\hspace{0.5em}
-}
-
-% list of contacts in a row
-\newcommand{\contactsrow}{
-    {\color{color-text}
-    \fontsize{10pt}{12pt}\selectfont
-    {\href{mailto:\email}{\faIcon{at}\hspace{0.25em}\fontsize{9pt}{10pt}\selectfont\email}}\horizontalseparator
-    {\href{tel:\phone}{\faIcon{phone-square-alt}\hspace{0.25em}\fontsize{9pt}{10pt}\selectfont\phone}}\horizontalseparator
-    {\href{https://www.linkedin.com/in/\linkedin/}{\faIcon{linkedin}\hspace{0.25em}\fontsize{9pt}{10pt}\selectfont\linkedin}}\horizontalseparator
-    {\href{https://github.com/\git}{\faIcon{github}\hspace{0.25em}\fontsize{9pt}{10pt}\selectfont\git}}\horizontalseparator
-    {\href{https://\website}{\faIcon{chrome}\hspace{0.25em}\fontsize{9pt}{10pt}\selectfont\website}}    
-    }
-}
-
-

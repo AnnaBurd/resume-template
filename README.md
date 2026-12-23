@@ -1,6 +1,6 @@
-# Resume template (XeLaTex)
+# Resume template (XeLaTeX)
 
-A free LaTex resume template for software developers to automate tailoring and jumpstart the career! See the preview below:
+A free LaTeX resume template for software developers to automate tailoring and jumpstart the career! See the preview below:
 
 ![Alt Text](/docs/preview/resume_page_1.png)
 
@@ -10,59 +10,63 @@ The resume, combined with the cover letter, serves as the primary step in securi
 
 This template is a simplified version inspired by the [Awesome CV and Junhao Dong resume projects](https://github.com/junhaodong/resume). Advanced features have been removed, and the code structure has been refactored to create a template ready for automated customization. It allows for efficient tailoring of your resume content to match the unique requirements of each position you pursue.
 
+Version 2 builds English and Russian versions from one shared layout and compiles them with [Tectonic](https://tectonic-typesetting.github.io/), so there is no TeX distribution to install.
+
 ## Getting Started
 
 ### Easy way
 
-[Edit Resume on Overleaf.com](https://www.overleaf.com/read/whvrrvtydcmy)
+[Edit Resume on Overleaf.com](https://www.overleaf.com/read/whvrrvtydcmy) (version 1 of the template)
 
-### Hard way (VSCode + Windows)
+### Local build (VS Code + Node.js)
 
-1. Install VS Code extensions:
+1. Install [Node.js](https://nodejs.org/) 22.13+ and the [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) VS Code extension.
 
-   - [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
-   - [LaTeX Language Support](https://marketplace.visualstudio.com/items?itemName=torn4dom4n.latex-support)
+2. Download the Tectonic engine and the fonts into the project folder:
 
-2. Install [TeX Live](https://www.tug.org/texlive/) - [Easy Install Link](https://mirror.ctan.org/systems/texlive/tlnet/install-tl-windows.exe)
-
-   > Note: Tex Live can take a long time to download depending on your internet connection.
-
-3. Add the following `latex-workshop` configuration to `settings.json` in VSCode:
-
-   ```json
-   "latex-workshop.latex.build.forceRecipeUsage": false, // Enable "%magic comments" in the tex file
-   "latex-workshop.latex.outDir": "%DIR%/out", // Output directory for the build files
-   "latex-workshop.latex.magic.args": [
-      "-synctex=1",
-      "-interaction=nonstopmode",
-      "-file-line-error",
-      "--output-directory=%OUTDIR%",
-      "%DOC%"
-   ],
+   ```bash
+   npm run setup
    ```
 
-4. Update file content in `src/contacts.tex` and `src/content.tex`.
-5. Open `resume_v2.tex` or `resume-v1.tex` and build file with `Ctrl+Alt+B` or with an extension button.
+3. Update file content in `src/contacts.tex`, `content/en/content.tex` and `content/ru/content.tex`.
+4. Open `cv-en.tex` or `cv-ru.tex` and save it. The recipe in `.vscode/settings.json` builds the PDF into `out/`.
+
+### Set up with an AI coding agent
+
+Paste this prompt into Claude Code, Codex, Cursor or another coding agent:
+
+```text
+Clone https://github.com/AnnaBurd/resume-template and set it up on this machine.
+
+1. Check that Node.js 22.13 or newer is installed. If it is missing or older, tell me how to install it for my OS and stop there.
+2. In the cloned folder, run `npm run setup`. It installs the npm packages, downloads the Tectonic engine into .tools/ and the fonts into fonts/. Do not install TeX Live, MiKTeX or anything else system-wide.
+3. Run `npm run build`. The first build downloads the LaTeX packages it needs, so it can take a few minutes. A "Fontconfig error" line in the output is harmless. Check that out/ has an English and a Russian PDF and out/preview/ has PNG previews.
+4. If I use VS Code, install the LaTeX Workshop extension (James-Yu.latex-workshop). The project's .vscode/settings.json already builds the open CV on save.
+5. List the files I edit to make the CV mine: src/contacts.tex, images/profile-photo.jpg, cv.config.json (PDF file names), content/en/content.tex and content/ru/content.tex.
+```
 
 ## Additional scripts
 
 Once the resume is ready, you can use the following scripts to build up-to-date resume pdfs links. See the example - hosted on the GitHub Pages 'docs' folder of this repository - [https://annaburd.github.io/resume-template/](https://annaburd.github.io/resume-template/).
 
 ```bash
-npm install # Install dependencies
+npm run build                    # Build both languages into out/, with PNG previews
+npm run build -- --lang en       # Build one language
+npm run build -- --skills acme   # Tailored skills list from content/<lang>/skills/acme.tex, into out/tailored/acme/
+npm run publish                  # Build, copy the PDFs into docs/ and update the links in index.html
 ```
 
-```bash
-# Copy the latest resume PDFs to the docs folder with the correct names
-npm run copy-pdfs
+PDF file names and link names are set in `cv.config.json`.
 
-# Update the links in the index.html file to point to the latest resume PDFs
-npm run update-links
+### Tailor the CV to a job with an AI coding agent
 
-# Generate png preview of the resume for the README
-npm run generate-preview
+```text
+Make a tailored English CV for this job: <paste the job posting>.
 
-npm run update-docs # Do all the above steps in one command
+1. Copy content/en/skills/default.tex to content/en/skills/<company>.tex, with the company name in lowercase.
+2. In the copy, put the skills the job asks for first. Use only skills I have: ask me before adding one that is not already in my CV.
+3. Build it with `npm run build -- --lang en --skills <company>` and check that the PDF in out/tailored/<company>/ still fits on one page.
+4. Do not edit content/en/content.tex or run `npm run publish`: tailored CVs stay on this machine.
 ```
 
 ## Contributions

@@ -1,0 +1,21 @@
+{
+  // LaTeX Workshop: build the open cv-*.tex with the project's Tectonic (run `npm run setup` once)
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "tectonic (project)",
+      "tools": ["tectonic-project"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic-project",
+      "command": "node",
+      "args": ["scripts/build.mjs", "--entry", "%DOCFILE%"],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/out",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.build.forceRecipeUsage": true,
+  "latex-workshop.latex.rootFile.useSubFile": false
+}

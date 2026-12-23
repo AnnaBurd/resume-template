@@ -1,70 +1,50 @@
-\documentclass[10pt,a4paper]{article} % basic template for the document
+\documentclass[10pt,a4paper]{article}
 
-%%% FONT SETTINGS %%%
+%%% LANGUAGE %%%
+% \cvlang (en or ru) is set by the entry file: cv-en.tex or cv-ru.tex
 \usepackage{fontspec}
-\setmainfont{PT Sans}
-\newfontfamily\headerFontFamily[UprightFont={* ExtraBold}]{Open Sans}
-\newfontfamily\subheaderFontFamily[UprightFont={* Bold}]{Open Sans}
+\def\cvlangru{ru}
+\ifx\cvlang\cvlangru
+    \usepackage[english,main=russian]{babel}
+\else
+    \usepackage[russian,main=english]{babel}
+\fi
 
-%%% COLOR SETTINGS %%%
+%%% FONTS (bundled in fonts/, licence in fonts/OFL.txt) %%%
+\setmainfont{PT_Sans-Web}[
+    Path = fonts/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic
+]
+\newfontfamily\headerFontFamily{OpenSans-ExtraBold}[Path = fonts/, Extension = .ttf]
+\newfontfamily\subheaderFontFamily{OpenSans-Bold}[Path = fonts/, Extension = .ttf]
+
+%%% COLORS %%%
 \usepackage{xcolor}
 \definecolor{color-text}{HTML}{222222}
 \definecolor{color-text-light}{HTML}{907f8c}
-\definecolor{color-bg}{HTML}{ffffff}
 \definecolor{color-accent}{HTML}{639FAB}
 \definecolor{color-ruler}{HTML}{d3d3d3}
 
-%%% SOCIAL ICONS %%%
+%%% ICONS, LINKS, GRAPHICS %%%
 \usepackage{fontawesome5}
-
-%%% HYPERLINKS %%%
-\usepackage{hyperref}
-
-%%% GRAPHICS %%%
+\usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usepackage{tikzpagenodes}
-\usetikzlibrary{positioning}
-\usetikzlibrary{calc}
 
-%%% PAGE SETTINGS %%%
-% page margins
-\usepackage[left=2cm,right=2cm,top=1.5cm,bottom=2cm]{geometry}
-
-% allow to use multicolumn layout
-\usepackage{multicol}
-
-% page numbering
-\pagenumbering{gobble}	% turn off page numbers
-
-% surpress auto-hypenation
+%%% PAGE %%%
+\usepackage[left=2cm,right=2cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{needspace}
+\pagenumbering{gobble}
 \emergencystretch=\maxdimen
 \hyphenpenalty=10000
-
-% surpress auto-indents of first paragraphs
 \setlength{\parindent}{0pt}
 
-% page background color
-\pagecolor{color-bg}
-
-% better letter spacing control
-\usepackage{fontspec}
-
-%%% TABLE SETTINGS %%%
-% allow to set a table with the requested total width
+%%% TABLES AND LISTS %%%
+\usepackage{array}
 \usepackage{tabularx}
-% allow line breaks in table cells
-\usepackage{makecell}
-
-
-%%% BULLET LIST SETTINGS %%%
 \usepackage{enumitem}
-% allow optional arguments for bullet lists
 \usepackage{xparse}
-
-
-%%% LANGUAGE SETTINGS %%%
-% support russian language for non utf-based engines
-\usepackage[utf8x]{inputenc}
-\usepackage[russian]{babel}
-
